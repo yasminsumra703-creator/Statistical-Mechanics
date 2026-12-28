@@ -22,7 +22,7 @@ The notes contain established theory, not original results. Work through them in
 | $`Z`$, $`F`$ | Partition function and free energy |
 | $`J`$, $`h`$ | Spin coupling ($`J \gt 0`$ is ferromagnetic) and magnetic field, both in units of energy |
 | $`K = \beta J`$ | Dimensionless coupling |
-| $`N`$, $`L`$, $`d`$ | Number of spins, linear lattice size and spatial dimension |
+| $`N`$, $`L`$, $`d`$ | Number of particles or spins, depending on context; linear lattice size; and spatial dimension |
 | $`M`$, $`m = M/N`$ | Total magnetisation and magnetisation per spin |
 
-Each note ends with exercises. A note will be marked completed once its derivations and exercises have been checked.
+The main notes include exercises, while the derivation notes provide supporting calculations and worked solutions. A note will be marked completed once its derivations and any associated exercises have been checked.
