@@ -1,6 +1,6 @@
 # Statistical Mechanics Notes
 
-**Status: 🚧 In progress.** All four notes are first drafts that still need to be worked through and verified by hand.
+**Status: 🚧 In progress.** All notes are first drafts that still need to be worked through and verified by hand.
 
 The notes contain established theory, not original results. Work through them in order:
 
@@ -8,6 +8,7 @@ The notes contain established theory, not original results. Work through them in
 | --- | --- | --- |
 | [01](01_ensembles_and_partition_functions.md) | Ensembles and partition functions | 🚧 Draft |
 | [02](02_ising_model.md) | The Ising model | 🚧 Draft |
+| [02a](02a_ising_derivations.md) | Derivations for Note 02 | 🚧 Draft |
 | [03](03_phase_transitions.md) | Phase transitions | 🚧 Draft |
 | [04](04_lee_yang_theorem.md) | The Lee-Yang theorem | 🚧 Draft |
 

@@ -2,6 +2,8 @@
 
 **Status: 🚧 Draft, not yet verified by hand.**
 
+Step-by-step calculations for the main formulas are in [Note 02a: Derivations](02a_ising_derivations.md).
+
 ## Definition
 
 Place a spin $`s_i = \pm 1`$ on each of the $`N`$ sites of a lattice. The energy is
@@ -35,7 +37,15 @@ For large $`N`$ the larger eigenvalue dominates, giving
 m = \frac{\sinh\beta h}{\sqrt{\sinh^2\beta h + e^{-4K}}}.
 ```
 
-At any $`T \gt 0`$, $`m \to 0`$ as $`h \to 0`$: there is **no** finite-temperature transition in one dimension. At $`h = 0`$ the correlations decay as $`\langle s_i s_{i+r}\rangle = (\tanh K)^r`$, so the correlation length (in lattice spacings) is
+At any $`T \gt 0`$, $`m \to 0`$ as $`h \to 0`$: there is **no** finite-temperature transition in one dimension.
+
+At $`h = 0`$, in the thermodynamic limit $`N \to \infty`$ with the separation $`r`$ held fixed, the correlation function is
+
+```math
+\langle s_i s_{i+r}\rangle = (\tanh K)^r.
+```
+
+A finite ring has corrections, because correlations also travel the other way round it. For $`K \gt 0`$, writing the decay as $`e^{-r/\xi}`$ gives the correlation length (in lattice spacings)
 
 ```math
 \xi = -\frac{1}{\ln\tanh K},
@@ -47,7 +57,7 @@ which diverges only as $`T \to 0`$.
 
 ## Two dimensions: exact results
 
-For the infinite square lattice at $`h = 0`$, Kramers-Wannier duality relates high and low temperatures, and the self-dual point is the critical point:
+For the infinite square lattice at $`h = 0`$ with $`J \gt 0`$, Kramers-Wannier duality relates the free energy at a high temperature to that at a low temperature. The coupling $`K`$ and its dual $`K^*`$ satisfy $`\sinh 2K\,\sinh 2K^* = 1`$. For this model the self-dual point, $`K = K^*`$, is the critical point:
 
 ```math
 \sinh\left(\frac{2J}{k_B T_c}\right) = 1
@@ -55,18 +65,20 @@ For the infinite square lattice at $`h = 0`$, Kramers-Wannier duality relates hi
 \frac{k_B T_c}{J} = \frac{2}{\ln(1 + \sqrt{2})} \approx 2.269.
 ```
 
+> **What duality does and does not prove.** Duality shows that any singularity of the free energy at $`K`$ is accompanied by one at $`K^*`$. If there is exactly *one* transition, it must therefore sit at the self-dual point. Duality alone does not show that a transition exists, that it is unique, or that it is continuous, so self-duality is not a general proof of a phase transition. For the square-lattice Ising model, Peierls' argument establishes low-temperature order, and Onsager's exact solution confirms that the free energy is singular at this point.
+
 Onsager's solution gives the energy per spin
 
 ```math
-u = -J\coth(2K)\left[1 + \frac{2}{\pi}\left(2\tanh^2 2K - 1\right)K_1(\kappa)\right],
+u = -J\coth(2K)\left[1 + \frac{2}{\pi}\left(2\tanh^2 2K - 1\right)\mathcal{K}(\kappa)\right],
 \qquad
 \kappa = \frac{2\sinh 2K}{\cosh^2 2K},
 ```
 
-where $`K_1(\kappa)`$ is the complete elliptic integral of the first kind with *modulus* $`\kappa`$:
+where $`\mathcal{K}(\kappa)`$ is the complete elliptic integral of the first kind with *modulus* $`\kappa`$. The calligraphic $`\mathcal{K}`$ is a function and is unrelated to the coupling $`K = \beta J`$:
 
 ```math
-K_1(\kappa) = \int_0^{\pi/2}\frac{d\phi}{\sqrt{1 - \kappa^2\sin^2\phi}}.
+\mathcal{K}(\kappa) = \int_0^{\pi/2}\frac{d\phi}{\sqrt{1 - \kappa^2\sin^2\phi}}.
 ```
 
 > **Coding note.** `scipy.special.ellipk(m)` takes the *parameter* $`m = \kappa^2`$, not the modulus $`\kappa`$.
@@ -105,7 +117,7 @@ Points to watch in practice:
 - **Equilibration.** Early samples remember the starting state and must be discarded.
 - **Autocorrelation.** Successive samples are correlated, so naive error bars are too small.
 - **Critical slowing down.** Near $`T_c`$ the relaxation time grows roughly as $`L^{z}`$, with $`z \approx 2.17`$ for single-spin-flip dynamics in 2D. Cluster methods such as Wolff's greatly reduce this.
-- **Finite size.** On a finite lattice at $`h = 0`$, symmetry makes the exact $`\langle m \rangle`$ zero at every temperature, so $`\langle |m| \rangle`$ is measured instead.
+- **Finite size.** On a finite lattice at $`h = 0`$, symmetry makes the exact $`\langle m \rangle`$ zero at every temperature, so $`\langle |m| \rangle`$ is commonly measured instead. This zero is a statement about the full equilibrium average, in which configurations $`s`$ and $`-s`$ have equal weight. A single simulation can behave differently: below $`T_c`$, a single-spin-flip run may stay trapped in the sector with $`m \gt 0`$ or $`m \lt 0`$ for longer than the whole run, because crossing between them requires costly domain walls. Its time average of $`m`$ is then non-zero. That reflects incomplete sampling, not broken symmetry in the finite system's equilibrium state.
 
 ## Exercises
 
