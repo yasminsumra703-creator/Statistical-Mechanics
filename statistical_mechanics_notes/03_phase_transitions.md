@@ -119,18 +119,55 @@ L^d \cdot L^{-2\beta/\nu} = L^{(d\nu - 2\beta)/\nu} = L^{\gamma/\nu}.
 
 At fixed $`x`$ the bracket tends to $`1`$ as $`L`$ grows. The factor therefore only multiplies the scaling function by the constant $`1/(k_B T_c)`$ and adds corrections that vanish with $`L`$. It contributes no power of $`L`$, so $`\gamma/\nu`$ is unchanged. For the same reason, some authors omit it from the definition; amplitudes can be compared only between results that use the same convention.
 
-**The version with $`|m|`$.** Simulations often measure instead
+### Order parameter and modified susceptibility
+
+Three different quantities appear in finite-size studies, and they should not be confused:
+
+| Quantity | What it is | Scaling at fixed $`x`$ |
+| --- | --- | --- |
+| $`\langle \lvert m\rvert \rangle`$ | Finite-size estimator of the **order parameter** | $`L^{-\beta/\nu}`$ |
+| $`\chi`$ | **Standard susceptibility**: response to a field, given by the variance of $`m`$ | $`L^{\gamma/\nu}`$ |
+| $`\chi_{\lvert m\rvert}`$ | **Modified susceptibility**: defined by the variance of $`\lvert m\rvert`$ | $`L^{\gamma/\nu}`$ |
+
+**The order parameter.** $`\langle |m| \rangle`$ is an average magnetisation, not a susceptibility. It is measured because $`\langle m \rangle = 0`$ in equilibrium on a finite lattice at $`h = 0`$, as explained in [Note 02](02_ising_model.md). For $`T \lt T_c`$ it tends to $`m_s`$ as $`L \to \infty`$. For $`T \gt T_c`$ it is non-zero at finite $`L`$ but vanishes as $`L^{-d/2}`$.
+
+**The modified susceptibility.** Define it by replacing $`m`$ with $`|m|`$ in the variance:
 
 ```math
-\chi' = \frac{L^d}{k_B T}\left(\langle m^2 \rangle - \langle |m| \rangle^2\right),
+\chi_{|m|} \equiv \frac{L^d}{k_B T}\left(\langle |m|^2 \rangle - \langle |m| \rangle^2\right)
+= \frac{L^d}{k_B T}\left(\langle m^2 \rangle - \langle |m| \rangle^2\right),
 ```
 
-for the reason given in [Note 02](02_ising_model.md): $`\langle m \rangle = 0`$ in equilibrium at every temperature, even when the system is ordered. Both terms scale as $`L^{\gamma/\nu}`$ at fixed $`x`$, so $`\chi'`$ has the same exponent but a different scaling function. The two quantities are not interchangeable:
+where $`|m|^2 = m^2`$ was used. This measures fluctuations in the *size* of the magnetisation and ignores its sign. In general it is not the derivative of $`\langle m \rangle`$ with respect to $`h`$.
 
-- Below $`T_c`$ at fixed $`T`$, $`\chi`$ grows as $`L^d m_s^2/(k_B T)`$, because it includes the jump between the states $`\pm m_s`$. In contrast, $`\chi'`$ tends to the finite susceptibility within one ordered state.
-- Above $`T_c`$ at fixed $`T`$, $`m`$ becomes Gaussian with zero mean, for which $`\langle |m| \rangle^2 = \frac{2}{\pi}\langle m^2 \rangle`$. Then $`\chi' \to \left(1 - \frac{2}{\pi}\right)\chi`$, so $`\chi'`$ is not the true susceptibility there.
+**Its finite-size scaling.** At $`h = 0`$ the first term is $`\chi`$ itself, so
 
-A plot or fit should always state which definition was used.
+```math
+\chi_{|m|} = \chi - \frac{L^d}{k_B T}\langle |m| \rangle^2.
+```
+
+Insert the scaling forms of $`\chi`$ and $`\langle |m| \rangle`$, and use $`d - 2\beta/\nu = \gamma/\nu`$ from above. To leading order in $`L`$,
+
+```math
+\chi_{|m|} = L^{\gamma/\nu}\,\mathcal{X}_{|m|}(tL^{1/\nu}),
+\qquad
+\mathcal{X}_{|m|}(x) = \mathcal{X}(x) - \frac{\mathcal{M}(x)^2}{k_B T_c}.
+```
+
+The exponent is therefore the same, but the scaling function is different.
+
+**How it differs from the standard susceptibility.** Compare both at fixed $`T`$, $`h = 0`$, as $`L \to \infty`$:
+
+- **Above $`T_c`$**, $`\chi`$ tends to the thermodynamic susceptibility. Here $`m`$ becomes Gaussian with zero mean, for which $`\langle |m| \rangle^2 = \frac{2}{\pi}\langle m^2 \rangle`$. Hence $`\chi_{|m|} \to \left(1 - \frac{2}{\pi}\right)\chi`$, which has the right exponent but the wrong amplitude.
+- **Below $`T_c`$**, the finite-lattice $`\chi`$ grows as $`L^d m_s^2/(k_B T)`$, because its variance includes the two states $`\pm m_s`$. The thermodynamic susceptibility of an ordered state instead takes $`N \to \infty`$ first and then $`h \to 0^+`$, and is finite. $`\chi_{|m|}`$ tends to this value, because taking $`|m|`$ removes the difference between the two states.
+
+This is why simulations often use $`\chi_{|m|}`$: it has a peak near $`T_c`$, whereas the finite-lattice $`\chi`$ at $`h = 0`$ keeps growing on cooling. The peak lies where $`x`$ takes some fixed value $`x_0`$, so its position approaches $`T_c`$ as
+
+```math
+T_{\text{peak}}(L) \simeq T_c\left(1 + x_0 L^{-1/\nu}\right).
+```
+
+A plot or fit should always state which of these quantities was used.
 
 ### Binder cumulant
 
