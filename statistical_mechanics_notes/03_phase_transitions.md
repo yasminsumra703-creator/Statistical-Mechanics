@@ -159,7 +159,7 @@ The exponent is therefore the same, but the scaling function is different.
 **How it differs from the standard susceptibility.** Compare both at fixed $`T`$, $`h = 0`$, as $`L \to \infty`$:
 
 - **Above $`T_c`$**, $`\chi`$ tends to the thermodynamic susceptibility. Here $`m`$ becomes Gaussian with zero mean, for which $`\langle |m| \rangle^2 = \frac{2}{\pi}\langle m^2 \rangle`$. Hence $`\chi_{|m|} \to \left(1 - \frac{2}{\pi}\right)\chi`$, which has the right exponent but the wrong amplitude.
-- **Below $`T_c`$**, the finite-lattice $`\chi`$ grows as $`L^d m_s^2/(k_B T)`$, because its variance includes the two states $`\pm m_s`$. The thermodynamic susceptibility of an ordered state instead takes $`N \to \infty`$ first and then $`h \to 0^+`$, and is finite. $`\chi_{|m|}`$ tends to this value, because taking $`|m|`$ removes the difference between the two states.
+- **Below $`T_c`$**, the finite-lattice $`\chi`$ grows as $`L^d m_s^2/(k_B T)`$, because its variance includes the two states $`\pm m_s`$. The susceptibility within a pure ordered phase is instead obtained by taking $`N \to \infty`$ first and then $`h \to 0^+`$. This selects one magnetisation sector, so fluctuations between the two sectors are not included, and the result is finite. Although $`\chi_{|m|}`$ is measured on finite lattices at zero field, it tends to this pure-phase value, because taking $`|m|`$ removes the difference between the two states.
 
 This is why simulations often use $`\chi_{|m|}`$: it has a peak near $`T_c`$, whereas the finite-lattice $`\chi`$ at $`h = 0`$ keeps growing on cooling. The peak lies where $`x`$ takes some fixed value $`x_0`$, so its position approaches $`T_c`$ as
 
