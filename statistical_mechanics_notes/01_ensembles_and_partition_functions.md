@@ -14,7 +14,13 @@ A macroscopic system has far too many microscopic states to follow individually.
 | Canonical | $`T, V, N`$ | $`e^{-\beta E_i}/Z`$ |
 | Grand canonical | $`T, V, \mu`$ | $`e^{-\beta (E_i - \mu N_i)}/\Xi`$ |
 
-Here $`\mu`$ is the chemical potential, and $`E_i`$ and $`N_i`$ are the energy and particle number of microstate $`i`$. The normalising sums are $`Z = \sum_i e^{-\beta E_i}`$ and $`\Xi = \sum_i e^{-\beta(E_i - \mu N_i)}`$. For a system with continuous or very closely spaced energies, $`\Omega(E)`$ counts the states in a narrow energy window of fixed width $`\delta E`$ around $`E`$. In terms of the density of states $`g(E)`$, $`\Omega(E) = g(E)\,\delta E`$. It is not the cumulative number of states with energy up to $`E`$.
+Here $`\mu`$ is the chemical potential, and $`E_i`$ and $`N_i`$ are the energy and particle number of microstate $`i`$. The normalising sums are $`Z = \sum_i e^{-\beta E_i}`$ and $`\Xi = \sum_i e^{-\beta(E_i - \mu N_i)}`$. For a system with continuous or very closely spaced energies, $`\Omega(E)`$ counts the states in a narrow energy window of fixed width $`\delta E`$ around $`E`$. In terms of the density of states $`g(E)`$, for a sufficiently narrow window, $`\Omega(E) \simeq g(E)\,\delta E`$. More precisely,
+
+```math
+\Omega(E) = \int_{E - \delta E/2}^{E + \delta E/2} g(E')\,dE'.
+```
+
+It is not the cumulative number of states with energy up to $`E`$.
 
 In the microcanonical ensemble the entropy is $`S = k_B \ln \Omega`$.
 
@@ -115,7 +121,7 @@ The relative fluctuation $`\sigma_E/|\langle E \rangle|`$ shrinks in the same wa
 This statement needs some qualifications:
 
 - **What agrees.** Equivalence applies to bulk thermodynamic quantities, not to every fluctuation. The energy does not fluctuate at all in the microcanonical ensemble, but does in the canonical one.
-- **Critical points.** If $`c`$ diverges with system size, as it does logarithmically in the 2D Ising model, the fluctuations shrink more slowly than $`1/\sqrt{N}`$.
+- **Critical points.** At a critical point, if the specific heat $`c`$ diverges with system size, as it does logarithmically in the 2D Ising model, the energy fluctuations shrink more slowly than $`1/\sqrt{N}`$.
 - **Phase coexistence.** At a first-order transition with latent heat, the canonical system can be found in either phase, so the energy per particle need not become sharp at the transition temperature.
 - **Long-range interactions.** For systems such as self-gravitating ones, the ensembles can disagree even as $`N \to \infty`$. The microcanonical heat capacity can then be negative, which is impossible in the canonical ensemble.
 
