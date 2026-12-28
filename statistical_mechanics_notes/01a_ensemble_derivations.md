@@ -132,7 +132,7 @@ and dividing by $`k_B T^2`$, which is the same as multiplying by $`k_B\beta^2`$,
 
 ### Exercise 3: independent spins
 
-The Boltzmann factor is a product over spins, so the sum over states factorises:
+Each Ising spin takes the values $`s_i = \pm 1`$ independently of the others, and the energy is $`-h\sum_i s_i`$. The Boltzmann factor is a product over spins, so the sum over states factorises:
 
 ```math
 Z = \sum_{\{s_i\}}\prod_{i=1}^{N} e^{\beta h s_i}

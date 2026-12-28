@@ -125,7 +125,7 @@ Sharp phase transitions also require the limit $`N \to \infty`$, as [Note 03](03
 
 1. Derive $`S = -k_B\sum_i p_i \ln p_i`$ from $`F = \langle E \rangle - TS`$.
 2. Obtain the two-level heat capacity from both the derivative and the fluctuation formula, and confirm that they agree.
-3. For $`N`$ independent spins with energy $`-h\sum_i s_i`$, show that $`Z = (2\cosh\beta h)^N`$ and $`\langle M \rangle/N = \tanh\beta h`$.
+3. For $`N`$ independent Ising spins, each taking the values $`s_i = \pm 1`$, with energy $`-h\sum_i s_i`$, show that $`Z = (2\cosh\beta h)^N`$ and $`\langle M \rangle/N = \tanh\beta h`$.
 
 ## References
 
