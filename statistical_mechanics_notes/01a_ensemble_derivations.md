@@ -20,7 +20,17 @@ A Taylor expansion about $`E_{\text{tot}}`$ then gives
 \frac{S_R(E_{\text{tot}} - E_i)}{k_B} = \frac{S_R(E_{\text{tot}})}{k_B} - \beta E_i - \frac{E_i^2}{2k_B T^2 C_R} + \cdots
 ```
 
-**Check with an explicit reservoir.** Take $`\Omega_R(E) \propto E^{n}`$ with $`n`$ large, as for a classical ideal gas. Then $`S_R = k_B n\ln E + \text{const}`$, so $`1/T = k_B n/E`$ and $`C_R = nk_B`$. Holding $`T`$ fixed means $`E_{\text{tot}} = nk_B T`$, and
+**Which count of states?** As in Note 01, $`\Omega_R(E)`$ is the number of reservoir states in a narrow window of fixed width $`\delta E`$ around $`E`$. It is related to the density of states $`g_R(E)`$ and the cumulative number of states $`\Gamma_R(E)`$, which counts all states with energy up to $`E`$, by
+
+```math
+\Omega_R(E) = g_R(E)\,\delta E,
+\qquad
+g_R(E) = \frac{d\Gamma_R}{dE}.
+```
+
+So $`\Omega_R`$ has the same energy dependence as the density of states, not as the cumulative number.
+
+**Check with an illustrative reservoir.** Take the power law $`\Omega_R(E) \propto E^{n}`$ with $`n`$ large. Then $`S_R = k_B n\ln E + \text{const}`$, so $`1/T = k_B n/E`$ and $`C_R = nk_B`$. Holding $`T`$ fixed means $`E_{\text{tot}} = nk_B T`$, and
 
 ```math
 \frac{\Omega_R(E_{\text{tot}} - E_i)}{\Omega_R(E_{\text{tot}})} = \left(1 - \frac{\beta E_i}{n}\right)^n \longrightarrow e^{-\beta E_i}
@@ -28,6 +38,8 @@ A Taylor expansion about $`E_{\text{tot}}`$ then gives
 ```
 
 The leading correction to the logarithm is $`-(\beta E_i)^2/(2n)`$, which equals $`-E_i^2/(2k_B T^2 C_R)`$ as predicted.
+
+**Relation to the ideal gas.** For a classical ideal gas with $`f`$ quadratic degrees of freedom, $`\Gamma_R(E) \propto E^{f/2}`$, so $`g_R(E) \propto E^{f/2 - 1}`$. With the definition of $`\Omega_R`$ used here, the exponent is therefore $`n = f/2 - 1`$, not $`f/2`$. The difference does not affect the limit: for large $`f`$ both give $`n \approx f/2`$, and hence $`C_R \approx \frac{f}{2}k_B`$.
 
 ## 2. Free energy, energy and entropy
 

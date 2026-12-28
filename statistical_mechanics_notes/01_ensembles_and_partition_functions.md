@@ -14,13 +14,13 @@ A macroscopic system has far too many microscopic states to follow individually.
 | Canonical | $`T, V, N`$ | $`e^{-\beta E_i}/Z`$ |
 | Grand canonical | $`T, V, \mu`$ | $`e^{-\beta (E_i - \mu N_i)}/\Xi`$ |
 
-Here $`\mu`$ is the chemical potential, and $`E_i`$ and $`N_i`$ are the energy and particle number of microstate $`i`$. The normalising sums are $`Z = \sum_i e^{-\beta E_i}`$ and $`\Xi = \sum_i e^{-\beta(E_i - \mu N_i)}`$. For a system with continuous or very closely spaced energies, $`\Omega`$ counts the states in a narrow energy window around $`E`$.
+Here $`\mu`$ is the chemical potential, and $`E_i`$ and $`N_i`$ are the energy and particle number of microstate $`i`$. The normalising sums are $`Z = \sum_i e^{-\beta E_i}`$ and $`\Xi = \sum_i e^{-\beta(E_i - \mu N_i)}`$. For a system with continuous or very closely spaced energies, $`\Omega(E)`$ counts the states in a narrow energy window of fixed width $`\delta E`$ around $`E`$. In terms of the density of states $`g(E)`$, $`\Omega(E) = g(E)\,\delta E`$. It is not the cumulative number of states with energy up to $`E`$.
 
 In the microcanonical ensemble the entropy is $`S = k_B \ln \Omega`$.
 
 ## Where the Boltzmann factor comes from
 
-Let a small system exchange energy with a large reservoir, with total energy $`E_{\text{tot}}`$. Assume the coupling between them is weak enough that their energies simply add. If the system is in one particular state of energy $`E_i`$, the reservoir can be in any of $`\Omega_R(E_{\text{tot}} - E_i)`$ states. All joint states of the isolated whole are taken to be equally likely (the basic postulate of the microcanonical ensemble), so
+Let a small system exchange energy with a large reservoir, with total energy $`E_{\text{tot}}`$. Assume the coupling between them is weak enough that their energies simply add. If the system is in one particular state of energy $`E_i`$, the reservoir can be in any of $`\Omega_R(E_{\text{tot}} - E_i)`$ states, where $`\Omega_R`$ is counted in the same way as $`\Omega`$ above. All joint states of the isolated whole are taken to be equally likely (the basic postulate of the microcanonical ensemble), so
 
 ```math
 p_i \propto \Omega_R(E_{\text{tot}} - E_i) = \exp\left[\frac{S_R(E_{\text{tot}} - E_i)}{k_B}\right].
