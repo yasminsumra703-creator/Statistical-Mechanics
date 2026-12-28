@@ -23,7 +23,7 @@ A Taylor expansion about $`E_{\text{tot}}`$ then gives
 **Which count of states?** As in Note 01, $`\Omega_R(E)`$ is the number of reservoir states in a narrow window of fixed width $`\delta E`$ around $`E`$. It is related to the density of states $`g_R(E)`$ and the cumulative number of states $`\Gamma_R(E)`$, which counts all states with energy up to $`E`$, by
 
 ```math
-\Omega_R(E) = g_R(E)\,\delta E,
+\Omega_R(E) \simeq g_R(E)\,\delta E,
 \qquad
 g_R(E) = \frac{d\Gamma_R}{dE}.
 ```
