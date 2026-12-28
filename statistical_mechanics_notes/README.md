@@ -7,6 +7,7 @@ The notes contain established theory, not original results. Work through them in
 | Note | Topic | Status |
 | --- | --- | --- |
 | [01](01_ensembles_and_partition_functions.md) | Ensembles and partition functions | 🚧 Draft |
+| [01a](01a_ensemble_derivations.md) | Derivations and solutions for Note 01 | 🚧 Draft |
 | [02](02_ising_model.md) | The Ising model | 🚧 Draft |
 | [02a](02a_ising_derivations.md) | Derivations for Note 02 | 🚧 Draft |
 | [03](03_phase_transitions.md) | Phase transitions | 🚧 Draft |
