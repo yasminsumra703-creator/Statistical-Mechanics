@@ -35,7 +35,7 @@ With $`z = e^{i\theta}`$ this means that zeros occur only at purely imaginary fi
 **Two simple limits.**
 
 - $`K = 0`$ (independent spins): the polynomial is $`(1 + z)^N`$, so all zeros sit at $`z = -1`$, as far from $`z = 1`$ as the circle allows.
-- $`T \to 0`$: on a connected lattice only the two fully aligned states survive, the polynomial is proportional to $`1 + z^N`$, and the zeros are spread evenly around the circle.
+- $`T \to 0`$: on a connected ferromagnetic interaction graph only the two fully aligned states survive, the polynomial is proportional to $`1 + z^N`$, and the zeros are spread evenly around the circle.
 
 ## Density of zeros and magnetisation
 
