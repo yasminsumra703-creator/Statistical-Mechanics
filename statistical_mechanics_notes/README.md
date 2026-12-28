@@ -18,7 +18,7 @@ The notes contain established theory, not original results. Work through them in
 | $`k_B`$, $`T`$ | Boltzmann constant and temperature |
 | $`\beta = 1/(k_B T)`$ | Inverse temperature (in Note 03, also the magnetisation exponent, where stated) |
 | $`Z`$, $`F`$ | Partition function and free energy |
-| $`J`$, $`h`$ | Spin coupling ($`J > 0`$ is ferromagnetic) and magnetic field, both in units of energy |
+| $`J`$, $`h`$ | Spin coupling ($`J \gt 0`$ is ferromagnetic) and magnetic field, both in units of energy |
 | $`K = \beta J`$ | Dimensionless coupling |
 | $`N`$, $`L`$, $`d`$ | Number of spins, linear lattice size and spatial dimension |
 | $`M`$, $`m = M/N`$ | Total magnetisation and magnetisation per spin |

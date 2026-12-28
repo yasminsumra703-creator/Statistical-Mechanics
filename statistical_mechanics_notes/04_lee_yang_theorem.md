@@ -26,7 +26,7 @@ The prefactor never vanishes, so the zeros of $`Z`$ are those of a degree-$`N`$ 
 
 ## The theorem
 
-> For a ferromagnetic Ising model (all couplings $`J_{ij} \ge 0`$) at real temperature $`T > 0`$, **every** zero of $`Z`$ lies on the unit circle $`|z| = 1`$.
+> For a ferromagnetic Ising model (all couplings $`J_{ij} \ge 0`$) at real temperature $`T \gt 0`$, **every** zero of $`Z`$ lies on the unit circle $`|z| = 1`$.
 
 With $`z = e^{i\theta}`$ this means that zeros occur only at purely imaginary field, $`\beta h = -i\theta/2`$ (up to multiples of $`i\pi`$). The result holds for any lattice, dimension or size, and does not need nearest-neighbour interactions. It does not hold in general for antiferromagnetic couplings.
 
@@ -39,7 +39,7 @@ With $`z = e^{i\theta}`$ this means that zeros occur only at purely imaginary fi
 
 ## Density of zeros and magnetisation
 
-As $`N \to \infty`$, describe the zeros by a density $`g(\theta)`$ with $`g(\theta) = g(-\theta)`$ and $`\int_{-\pi}^{\pi} g(\theta)\,d\theta = 1`$. Then, for $`h > 0`$,
+As $`N \to \infty`$, describe the zeros by a density $`g(\theta)`$ with $`g(\theta) = g(-\theta)`$ and $`\int_{-\pi}^{\pi} g(\theta)\,d\theta = 1`$. Then, for $`h \gt 0`$,
 
 ```math
 \frac{\ln Z}{N} = \beta h + c + \int_{-\pi}^{\pi} g(\theta)\ln\left(1 - z e^{-i\theta}\right)d\theta,
@@ -61,7 +61,7 @@ Spontaneous magnetisation therefore exists exactly when the zeros have non-zero 
 
 ## The edge of the zeros
 
-Above $`T_c`$ there is a gap: no zeros lie in $`|\theta| < \theta_e(T)`$. The gap closes as $`T \to T_c^+`$. The endpoints $`\pm\theta_e`$ are called *Yang-Lee edges*, and close to them the density behaves as
+Above $`T_c`$ there is a gap: no zeros lie in $`|\theta| \lt \theta_e(T)`$. The gap closes as $`T \to T_c^+`$. The endpoints $`\pm\theta_e`$ are called *Yang-Lee edges*, and close to them the density behaves as
 
 ```math
 g(\theta) \sim (|\theta| - \theta_e)^{\sigma},
@@ -77,7 +77,7 @@ Set $`z = e^{i\theta}`$ in the transfer-matrix eigenvalues of Note 02. Then $`\c
 \lambda_\pm = e^{K}\left[\cos\frac{\theta}{2} \pm \sqrt{e^{-4K} - \sin^2\frac{\theta}{2}}\right].
 ```
 
-$`Z = \lambda_+^N + \lambda_-^N`$ can vanish only if the two eigenvalues have equal modulus. For $`K > 0`$ this requires a complex-conjugate pair, $`\lambda_\pm = |\lambda|e^{\pm i\varphi}`$, and then $`Z = 2|\lambda|^N\cos N\varphi`$. The zeros are at
+$`Z = \lambda_+^N + \lambda_-^N`$ can vanish only if the two eigenvalues have equal modulus. For $`K \gt 0`$ this requires a complex-conjugate pair, $`\lambda_\pm = |\lambda|e^{\pm i\varphi}`$, and then $`Z = 2|\lambda|^N\cos N\varphi`$. The zeros are at
 
 ```math
 \cos\frac{\theta_k}{2} = \sqrt{1 - e^{-4K}}\,\cos\frac{(2k-1)\pi}{2N},
@@ -102,7 +102,7 @@ Zeros in complex *temperature* at fixed field are called Fisher zeros. They are 
 
 ## Exercises
 
-1. For two spins with one bond, show that the polynomial is $`e^{K}(1 + z^2) + 2e^{-K}z`$. Find its roots, and confirm that they lie on the unit circle for $`K \ge 0`$ but not for $`K < 0`$.
+1. For two spins with one bond, show that the polynomial is $`e^{K}(1 + z^2) + 2e^{-K}z`$. Find its roots, and confirm that they lie on the unit circle for $`K \ge 0`$ but not for $`K \lt 0`$.
 2. Prove $`Q_n = Q_{N-n}`$.
 3. Derive the zeros of the one-dimensional ring.
 4. Derive $`m_s = 2\pi g(0)`$ from the integral for $`m`$.

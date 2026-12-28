@@ -10,7 +10,7 @@ Place a spin $`s_i = \pm 1`$ on each of the $`N`$ sites of a lattice. The energy
 H = -J\sum_{\langle ij \rangle} s_i s_j - h\sum_i s_i,
 ```
 
-where $`\langle ij \rangle`$ means that each nearest-neighbour pair is counted once. For $`J > 0`$ aligned neighbours have lower energy, so the model is ferromagnetic. We write $`K = \beta J`$.
+where $`\langle ij \rangle`$ means that each nearest-neighbour pair is counted once. For $`J \gt 0`$ aligned neighbours have lower energy, so the model is ferromagnetic. We write $`K = \beta J`$.
 
 The physics is a competition. Energy favours alignment and dominates at low temperature; entropy favours disorder and dominates at high temperature. At $`h = 0`$ the energy is unchanged when every spin is flipped, and an ordered state breaks this symmetry.
 
@@ -35,7 +35,7 @@ For large $`N`$ the larger eigenvalue dominates, giving
 m = \frac{\sinh\beta h}{\sqrt{\sinh^2\beta h + e^{-4K}}}.
 ```
 
-At any $`T > 0`$, $`m \to 0`$ as $`h \to 0`$: there is **no** finite-temperature transition in one dimension. At $`h = 0`$ the correlations decay as $`\langle s_i s_{i+r}\rangle = (\tanh K)^r`$, so the correlation length (in lattice spacings) is
+At any $`T \gt 0`$, $`m \to 0`$ as $`h \to 0`$: there is **no** finite-temperature transition in one dimension. At $`h = 0`$ the correlations decay as $`\langle s_i s_{i+r}\rangle = (\tanh K)^r`$, so the correlation length (in lattice spacings) is
 
 ```math
 \xi = -\frac{1}{\ln\tanh K},

@@ -68,7 +68,7 @@ The susceptibility per spin is therefore $`\chi = \beta(\langle M^2 \rangle - \l
 
 ## Worked example: a two-level system
 
-For energies $`0`$ and $`\varepsilon > 0`$,
+For energies $`0`$ and $`\varepsilon \gt 0`$,
 
 ```math
 Z = 1 + e^{-\beta\varepsilon},
