@@ -154,31 +154,65 @@ Let $`\langle\cdot\rangle`$ denote the average over $`p`$ and $`q`$. The odd mom
 - \frac{1}{2}\left[\frac{x^2}{2} + \frac{9x^4}{16} + \frac{25x^6}{24} + \cdots\right].
 ```
 
-Substitute $`x^2 = 4v^2 - 24v^4 + 76v^6 + \cdots`$, $`x^4 = 16v^4 - 192v^6 + \cdots`$ and $`x^6 = 64v^6 + \cdots`$:
+Multiplying out the factor $`-\frac{1}{2}`$, the three terms are $`-\frac{x^2}{4}`$, $`-\frac{9x^4}{32}`$ and $`-\frac{25x^6}{48}`$. The powers of $`x`$ follow from
 
-| Order | From $`\ln(1+v^2)`$ | From the bracket | Total |
-| --- | --- | --- | --- |
-| $`v^2`$ | $`1`$ | $`-1`$ | $`0`$ |
-| $`v^4`$ | $`-1/2`$ | $`6 - 9/2 = 3/2`$ | $`1`$ |
-| $`v^6`$ | $`1/3`$ | $`-19 + 54 - 100/3 = 5/3`$ | $`2`$ |
+```math
+x^2 = \frac{4v^2(1 - v^2)^2}{(1 + v^2)^4}
+= 4v^2\left(1 - 2v^2 + v^4\right)\left(1 - 4v^2 + 10v^4 - \cdots\right)
+= 4v^2 - 24v^4 + 76v^6 - \cdots,
+```
 
-This agrees with the direct count. It supports the quoted formula through order $`v^6`$ but does not prove it.
+```math
+x^4 = \left(x^2\right)^2 = 16v^4 - 192v^6 + \cdots,
+\qquad
+x^6 = \left(x^2\right)^3 = 64v^6 - \cdots.
+```
+
+The contributions to each power of $`v`$ are:
+
+| Order | $`\ln(1+v^2)`$ | $`-\frac{x^2}{4}`$ | $`-\frac{9x^4}{32}`$ | $`-\frac{25x^6}{48}`$ | Sum of the row |
+| --- | --- | --- | --- | --- | --- |
+| $`v^2`$ | $`1`$ | $`-1`$ | $`0`$ | $`0`$ | $`0`$ |
+| $`v^4`$ | $`-\frac{1}{2}`$ | $`6`$ | $`-\frac{9}{2}`$ | $`0`$ | $`1`$ |
+| $`v^6`$ | $`\frac{1}{3}`$ | $`-19`$ | $`54`$ | $`-\frac{100}{3}`$ | $`2`$ |
+
+Written out, the last row is
+
+```math
+\frac{1}{3} - 19 + 54 - \frac{100}{3} = 35 - \frac{99}{3} = 35 - 33 = 2.
+```
+
+**Comparison with the graphs.** The shortest closed graphs are the $`1\times 1`$ squares, with 4 bonds and one per site, which gives the coefficient $`1`$ of $`v^4`$. The only closed graphs with 6 bonds are the $`1\times 2`$ rectangles. Each can lie horizontally or vertically, so there are two per site, which gives the coefficient $`2`$ of $`v^6`$. Products of smaller graphs first enter $`\ln Z`$ at order $`v^8`$. The integral and the count therefore agree through order $`v^6`$. This supports the quoted formula but does not prove it.
 
 ### Step 1: differentiate
 
 The energy per spin is $`u = -\partial\phi/\partial\beta = -J\,\partial\phi/\partial K`$. With $`C' = 2S`$ and $`S' = 2C`$,
 
 ```math
-\frac{\partial D}{\partial K} = 4CS - 2C(\cos p + \cos q).
+\frac{\partial D}{\partial K} = 2CC' - S'(\cos p + \cos q) = 4CS - 2C(\cos p + \cos q).
 ```
 
-The definition of $`D`$ gives $`\cos p + \cos q = (C^2 - D)/S`$, so
+Next, eliminate the cosines. The definition of $`D`$ gives $`\cos p + \cos q = (C^2 - D)/S`$, so
 
 ```math
-\frac{\partial D}{\partial K} = \frac{2C}{S}\left(D + 2S^2 - C^2\right).
+\frac{\partial D}{\partial K} = 4CS - \frac{2C}{S}\left(C^2 - D\right).
 ```
 
-Since $`\frac{1}{2\pi^2}\int_0^\pi\!\int_0^\pi = \frac{1}{2}\langle\cdot\rangle`$,
+To take out the common factor $`2C/S`$, write the first term as $`4CS = \frac{2C}{S}\cdot 2S^2`$. Then
+
+```math
+\frac{\partial D}{\partial K}
+= \frac{2C}{S}\left[2S^2 - \left(C^2 - D\right)\right]
+= \frac{2C}{S}\left(D + 2S^2 - C^2\right).
+```
+
+The prefactor is $`2C`$ *divided by* $`S`$. Dividing by $`D`$ separates a constant from the only part that depends on $`p`$ and $`q`$:
+
+```math
+\frac{1}{D}\frac{\partial D}{\partial K} = \frac{2C}{S}\left[1 + \frac{2S^2 - C^2}{D}\right].
+```
+
+Since $`\frac{1}{2\pi^2}\int_0^\pi\!\int_0^\pi = \frac{1}{2}\langle\cdot\rangle`$, the factor $`\frac{1}{2}`$ turns $`2C/S`$ into $`C/S`$:
 
 ```math
 \frac{\partial\phi}{\partial K}
@@ -188,20 +222,33 @@ Since $`\frac{1}{2\pi^2}\int_0^\pi\!\int_0^\pi = \frac{1}{2}\langle\cdot\rangle`
 
 ### Step 2: reduce the integral
 
-Define $`\kappa = 2S/C^2`$. Then
+Define $`\kappa = 2S/C^2`$, so that $`S/C^2 = \kappa/2`$. Taking $`C^2`$ out of $`D`$,
+
+```math
+D = C^2\left[1 - \frac{S}{C^2}(\cos p + \cos q)\right]
+= C^2\left[1 - \frac{\kappa}{2}(\cos p + \cos q)\right],
+```
+
+and therefore
 
 ```math
 \left\langle\frac{1}{D}\right\rangle = \frac{1}{C^2}\left\langle\frac{1}{1 - \frac{\kappa}{2}(\cos p + \cos q)}\right\rangle.
 ```
 
-By evenness, the average may be taken over $`0`$ to $`2\pi`$ in both variables. Put $`p = a + b`$ and $`q = a - b`$, so that $`\cos p + \cos q = 2\cos a\cos b`$. Letting $`a`$ and $`b`$ each run uniformly over $`0`$ to $`2\pi`$ covers the $`(p, q)`$ square uniformly, twice, so averages are unchanged:
+By evenness, the average may be taken over $`0`$ to $`2\pi`$ in both variables. Put $`p = a + b`$ and $`q = a - b`$, so that $`\cos p + \cos q = 2\cos a\cos b`$. The factor $`2`$ cancels the $`\frac{1}{2}`$ in the denominator:
+
+```math
+1 - \frac{\kappa}{2}(\cos p + \cos q) = 1 - \frac{\kappa}{2}\cdot 2\cos a\cos b = 1 - \kappa\cos a\cos b.
+```
+
+At this stage $`\kappa`$ appears to the first power. Letting $`a`$ and $`b`$ each run uniformly over $`0`$ to $`2\pi`$ covers the $`(p, q)`$ square uniformly, twice, so averages are unchanged:
 
 ```math
 \left\langle\frac{1}{1 - \frac{\kappa}{2}(\cos p + \cos q)}\right\rangle
 = \frac{1}{(2\pi)^2}\int_0^{2\pi}\!\!\int_0^{2\pi}\frac{da\,db}{1 - \kappa\cos a\cos b}.
 ```
 
-The standard integral $`\frac{1}{2\pi}\int_0^{2\pi}\frac{db}{1 - y\cos b} = \frac{1}{\sqrt{1 - y^2}}`$ for $`|y| \lt 1`$, with $`y = \kappa\cos a`$, leaves
+The standard integral $`\frac{1}{2\pi}\int_0^{2\pi}\frac{db}{1 - y\cos b} = \frac{1}{\sqrt{1 - y^2}}`$ for $`|y| \lt 1`$, with $`y = \kappa\cos a`$, does the $`b`$ integral. This is where $`\kappa^2`$ first appears, as $`y^2 = \kappa^2\cos^2 a`$:
 
 ```math
 \frac{1}{2\pi}\int_0^{2\pi}\frac{da}{\sqrt{1 - \kappa^2\cos^2 a}}
