@@ -82,7 +82,15 @@ T = \begin{pmatrix} e^{K} & e^{-K} \\ e^{-K} & e^{K} \end{pmatrix},
 \lambda_- = 2\sinh K,
 ```
 
-with normalised eigenvectors $`v_\pm = (1, \pm 1)/\sqrt{2}`$. A spin inserted at a site is represented by $`\Sigma = \mathrm{diag}(1, -1)`$, so
+with normalised eigenvectors
+
+```math
+v_\pm = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \pm 1 \end{pmatrix},
+\qquad
+v_\pm^{\mathsf T} v_\pm = \frac{1}{2}(1 + 1) = 1.
+```
+
+A spin inserted at a site is represented by $`\Sigma = \mathrm{diag}(1, -1)`$, so
 
 ```math
 \langle s_i s_{i+r}\rangle = \frac{\mathrm{Tr}\left(\Sigma\,T^r\,\Sigma\,T^{N-r}\right)}{\mathrm{Tr}\,T^N}.
