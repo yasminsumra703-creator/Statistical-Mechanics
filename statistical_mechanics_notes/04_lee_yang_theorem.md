@@ -57,6 +57,30 @@ There is a useful analogy with electrostatics: the zeros act like charges on a c
 m_s = 2\pi g(0).
 ```
 
+**The intermediate step: the Poisson kernel.** For $`h \gt 0`$, $`z = e^{-2\beta h}`$ is real with $`0 \lt z \lt 1`$. Use $`\int_{-\pi}^{\pi} g(\theta)\,d\theta = 1`$ to bring the leading $`1`$ inside the integral:
+
+```math
+m = \int_{-\pi}^{\pi} g(\theta)\left[1 + \frac{2z}{e^{i\theta} - z}\right]d\theta
+= \int_{-\pi}^{\pi} g(\theta)\,\frac{e^{i\theta} + z}{e^{i\theta} - z}\,d\theta.
+```
+
+Multiplying the numerator and denominator by $`e^{-i\theta} - z`$ gives
+
+```math
+\frac{e^{i\theta} + z}{e^{i\theta} - z}
+= \frac{1 - z^2 - 2iz\sin\theta}{1 - 2z\cos\theta + z^2}.
+```
+
+The imaginary part is odd in $`\theta`$, so it integrates to zero against the even function $`g(\theta) = g(-\theta)`$. This leaves
+
+```math
+m = \int_{-\pi}^{\pi} g(\theta)\,P_z(\theta)\,d\theta,
+\qquad
+P_z(\theta) = \frac{1 - z^2}{1 - 2z\cos\theta + z^2}.
+```
+
+$`P_z(\theta)`$ is the *Poisson kernel*. It is positive, and its total integral is $`\int_{-\pi}^{\pi} P_z(\theta)\,d\theta = 2\pi`$ for every $`0 \lt z \lt 1`$. As $`z \to 1^-`$ it tends to zero at every fixed $`\theta \ne 0`$, while its peak $`P_z(0) = (1 + z)/(1 - z)`$ diverges. All of its weight therefore concentrates at $`\theta = 0`$, so it acts as $`2\pi\delta(\theta)`$. If $`g`$ is continuous at $`\theta = 0`$, then $`m \to 2\pi g(0)`$. Here $`N \to \infty`$ has already been taken in defining $`g`$, so this is the correct order of limits for $`m_s`$.
+
 Spontaneous magnetisation therefore exists exactly when the zeros have non-zero density at $`z = 1`$. As a check, the uniform density $`g = 1/(2\pi)`$ at $`T \to 0`$ gives $`m_s = 1`$.
 
 ## The edge of the zeros
