@@ -89,6 +89,51 @@ In a finite system the correlation length cannot exceed roughly $`L`$. Close to 
 
 If $`T_c`$ and the exponents are right, data from different $`L`$ collapse onto one curve. These forms hold up to corrections that shrink as $`L`$ grows.
 
+### Which susceptibility?
+
+In this section $`\beta`$ is the magnetisation exponent, so the inverse temperature is written out as $`1/(k_B T)`$. With $`N = L^d`$ spins and $`m`$ the magnetisation *per spin*, the susceptibility per spin is
+
+```math
+\chi = \left.\frac{\partial\langle m \rangle}{\partial h}\right|_{h=0}
+= \frac{L^d}{k_B T}\left(\langle m^2 \rangle - \langle m \rangle^2\right).
+```
+
+This is the definition in [Note 01](01_ensembles_and_partition_functions.md) rewritten with $`M = L^d m`$. On a finite lattice at $`h = 0`$, spin-flip symmetry makes $`\langle m \rangle = 0`$ exactly, so
+
+```math
+\chi = \frac{L^d}{k_B T}\langle m^2 \rangle.
+```
+
+**Where the exponent comes from.** Since $`m`$ scales as $`L^{-\beta/\nu}`$, $`\langle m^2 \rangle`$ scales as $`L^{-2\beta/\nu}`$. Combining the scaling relations gives $`d\nu = 2\beta + \gamma`$, so
+
+```math
+L^d \cdot L^{-2\beta/\nu} = L^{(d\nu - 2\beta)/\nu} = L^{\gamma/\nu}.
+```
+
+**Why the factor $`1/(k_B T)`$ does not change it.** For $`T_c \gt 0`$ this factor is smooth and non-zero at the transition. Writing $`T = T_c(1 + t)`$ and using the scaling variable $`x = tL^{1/\nu}`$,
+
+```math
+\frac{1}{k_B T} = \frac{1}{k_B T_c}\,\frac{1}{1 + t}
+= \frac{1}{k_B T_c}\left(1 - xL^{-1/\nu} + \cdots\right).
+```
+
+At fixed $`x`$ the bracket tends to $`1`$ as $`L`$ grows. The factor therefore only multiplies the scaling function by the constant $`1/(k_B T_c)`$ and adds corrections that vanish with $`L`$. It contributes no power of $`L`$, so $`\gamma/\nu`$ is unchanged. For the same reason, some authors omit it from the definition; amplitudes can be compared only between results that use the same convention.
+
+**The version with $`|m|`$.** Simulations often measure instead
+
+```math
+\chi' = \frac{L^d}{k_B T}\left(\langle m^2 \rangle - \langle |m| \rangle^2\right),
+```
+
+for the reason given in [Note 02](02_ising_model.md): $`\langle m \rangle = 0`$ in equilibrium at every temperature, even when the system is ordered. Both terms scale as $`L^{\gamma/\nu}`$ at fixed $`x`$, so $`\chi'`$ has the same exponent but a different scaling function. The two quantities are not interchangeable:
+
+- Below $`T_c`$ at fixed $`T`$, $`\chi`$ grows as $`L^d m_s^2/(k_B T)`$, because it includes the jump between the states $`\pm m_s`$. In contrast, $`\chi'`$ tends to the finite susceptibility within one ordered state.
+- Above $`T_c`$ at fixed $`T`$, $`m`$ becomes Gaussian with zero mean, for which $`\langle |m| \rangle^2 = \frac{2}{\pi}\langle m^2 \rangle`$. Then $`\chi' \to \left(1 - \frac{2}{\pi}\right)\chi`$, so $`\chi'`$ is not the true susceptibility there.
+
+A plot or fit should always state which definition was used.
+
+### Binder cumulant
+
 The Binder cumulant
 
 ```math
