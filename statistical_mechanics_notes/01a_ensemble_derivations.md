@@ -30,7 +30,7 @@ g_R(E) = \frac{d\Gamma_R}{dE}.
 
 So $`\Omega_R`$ has the same energy dependence as the density of states, not as the cumulative number.
 
-**Check with an illustrative reservoir.** Take the power law $`\Omega_R(E) \propto E^{n}`$ with $`n`$ large. Then $`S_R = k_B n\ln E + \text{const}`$, so $`1/T = k_B n/E`$ and $`C_R = nk_B`$. Holding $`T`$ fixed means $`E_{\text{tot}} = nk_B T`$, and
+**Check with an illustrative reservoir.** Take the power law $`\Omega_R(E) \propto E^{n}`$ with $`n`$ large. This refers to the fixed-width shell defined above, so it is equivalent to a density of states $`g_R(E) \propto E^n`$. Then $`S_R = k_B n\ln E + \text{const}`$, so $`1/T = k_B n/E`$ and $`C_R = nk_B`$. Holding $`T`$ fixed means $`E_{\text{tot}} = nk_B T`$, and
 
 ```math
 \frac{\Omega_R(E_{\text{tot}} - E_i)}{\Omega_R(E_{\text{tot}})} = \left(1 - \frac{\beta E_i}{n}\right)^n \longrightarrow e^{-\beta E_i}
@@ -39,7 +39,15 @@ So $`\Omega_R`$ has the same energy dependence as the density of states, not as 
 
 The leading correction to the logarithm is $`-(\beta E_i)^2/(2n)`$, which equals $`-E_i^2/(2k_B T^2 C_R)`$ as predicted.
 
-**Relation to the ideal gas.** For a classical ideal gas with $`f`$ quadratic degrees of freedom, $`\Gamma_R(E) \propto E^{f/2}`$, so $`g_R(E) \propto E^{f/2 - 1}`$. With the definition of $`\Omega_R`$ used here, the exponent is therefore $`n = f/2 - 1`$, not $`f/2`$. The difference does not affect the limit: for large $`f`$ both give $`n \approx f/2`$, and hence $`C_R \approx \frac{f}{2}k_B`$.
+**Relation to the ideal gas.** For a classical ideal gas with $`f`$ quadratic degrees of freedom, $`\Gamma_R(E) \propto E^{f/2}`$, so $`g_R(E) \propto E^{f/2 - 1}`$. With the definition of $`\Omega_R`$ used here, the exponent is therefore $`n = f/2 - 1`$, not $`f/2`$. A monatomic gas of $`N_R`$ atoms has $`f = 3N_R`$, which gives
+
+```math
+n = \frac{3N_R}{2} - 1,
+\qquad
+C_R = nk_B = \left(\frac{3N_R}{2} - 1\right)k_B \approx \frac{3}{2}N_R k_B.
+```
+
+The $`-1`$ comes from counting states in a shell instead of cumulatively. It changes $`C_R`$ by only $`k_B`$, a relative correction of order $`1/N_R`$, so the usual ideal-gas heat capacity and the limit $`e^{-\beta E_i}`$ are both recovered as $`N_R \to \infty`$.
 
 ## 2. Free energy, energy and entropy
 

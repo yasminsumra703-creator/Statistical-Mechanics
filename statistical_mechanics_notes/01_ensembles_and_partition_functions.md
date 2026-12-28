@@ -136,4 +136,4 @@ On the thermodynamic limit and the equivalence of ensembles:
 
 - D. Ruelle, *Statistical Mechanics: Rigorous Results* (1969).
 - A. Campa, T. Dauxois and S. Ruffo, *Phys. Rep.* **480**, 57 (2009), on long-range interactions.
-- H. Touchette, *J. Stat. Phys.* **159**, 987 (2015).
+- H. Touchette, "Equivalence and Nonequivalence of Ensembles: Thermodynamic, Macrostate, and Measure Levels", *Journal of Statistical Physics* **159**, 987–1016 (2015). [doi:10.1007/s10955-015-1212-2](https://doi.org/10.1007/s10955-015-1212-2)
