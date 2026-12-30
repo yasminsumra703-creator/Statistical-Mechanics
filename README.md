@@ -14,7 +14,7 @@ This portfolio is being built step by step. Each project is labelled with one of
 | Project | Status | What it covers |
 | --- | --- | --- |
 | [Ising Model](ising_model/README.md) | 📋 Planned | Monte Carlo simulation of the 2D Ising model, compared with exact results |
-| [Lee-Yang Zeros](lee_yang_zeros/README.md) | 📋 Planned | Zeros of the partition function in the complex magnetic-field plane |
+| [Lee-Yang Zeros](lee_yang_zeros/README.md) | 🚧 In progress | Zeros of the partition function in the complex magnetic-field plane |
 | [Phase Transitions](phase_transitions/README.md) | 📋 Planned | Mean-field theory, critical behaviour and finite-size scaling |
 | [Statistical Mechanics Notes](statistical_mechanics_notes/README.md) | 🚧 In progress | Draft theory notes supporting the three projects |
 
@@ -25,7 +25,7 @@ No project is completed yet, and this repository does not currently report any n
 ```
 Statistical-Mechanics/
 ├── ising_model/                    project README and figures/
-├── lee_yang_zeros/                 project README and figures/
+├── lee_yang_zeros/                 code, checks, project README and figures/
 ├── phase_transitions/              project README and figures/
 ├── statistical_mechanics_notes/    theory notes
 └── requirements.txt                Python dependencies

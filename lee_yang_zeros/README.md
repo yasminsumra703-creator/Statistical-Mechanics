@@ -1,6 +1,6 @@
 # Lee-Yang Zeros
 
-**Status: 📋 Planned.** There is no code and there are no results yet.
+**Status: 🚧 In progress.** The code for small lattices and a script that checks it are here. There are no figures and no reported results yet.
 
 ## Question
 
@@ -20,14 +20,17 @@ See [Note 04: The Lee-Yang theorem](../statistical_mechanics_notes/04_lee_yang_t
 
 For a finite system, the zeros never reach the positive real axis. A phase transition is signalled by the zeros approaching $`z = 1`$ in the thermodynamic limit, so it must be inferred from the trend with lattice size, not from a single lattice.
 
-## Planned files
+## Files
 
 | File | Purpose | Status |
 | --- | --- | --- |
-| `partition_zeros.py` | Polynomial coefficients and their roots | 📋 Planned |
+| `partition_zeros.py` | Polynomial coefficients and their roots | 🚧 Written, under review |
+| `verify_partition_zeros.py` | Runs the checks below, and tests that deliberate errors are caught | 🚧 Written, under review |
 | `figures/` | Plots of the zeros | Empty |
 
 ## Verification checklist
+
+`verify_partition_zeros.py` tests every item below, using small rings and 3×3, 4×4 and 5×5 lattices at a few couplings. A box is ticked only after the check has also been reviewed by hand.
 
 - [ ] At zero coupling the coefficients are binomial coefficients
 - [ ] The coefficients are symmetric under exchange of up and down spins
@@ -41,8 +44,23 @@ For a finite system, the zeros never reach the positive real axis. A phase trans
 
 ## Results
 
-None yet. This section will be filled in only after the checks above pass.
+None yet. This section will be filled in only after the checks above have been reviewed.
 
 ## How to run
 
-To be added with the code.
+Install the dependencies as described in the [main README](../README.md), then from this folder:
+
+```
+python partition_zeros.py
+python verify_partition_zeros.py
+```
+
+The first command prints the zeros of one 4×4 example. The second runs all the checks and ends with `All checks passed`, or exits with an error.
+
+## Limitations
+
+- The checks are numerical and cover only the listed lattices and couplings. They are not proofs, and the reference zeros are high-precision estimates, not certified values.
+- The error estimate is a heuristic, not a guaranteed bound.
+- For real coefficients, `numpy.roots` generally returns conjugate pairs as a consequence of the real companion-matrix structure. Therefore, the conjugate-pair check provides little independent evidence of root accuracy.
+- At weak coupling the roots become very sensitive to rounding. An error estimate that is too large to show that the zeros are separated does not mean that they are not. For 5×5 at K = 0.05 the estimate is too large to show it, but the high-precision reference zeros are separated and each computed zero lies clearly closest to its own one. At K = 0.02 the reference zeros are still distinct, but the errors in the computed zeros can be larger than the spacing between them, so the computed zeros cannot be reliably matched to individual reference zeros.
+- The 5×5 case at K = 0.03 is borderline. The script prints whether its zeros are separated, but this result is exploratory and no check asserts it, because changing the coefficients in the last digit can change the answer. What is asserted, among other things, is that the error estimate is too large to show the separation, as at K = 0.05.
